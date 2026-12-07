@@ -1,3 +1,233 @@
- Enter file contents here 
- 2. 
-	• <meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SnipePro – Reselling Suite</title>
+<style>
+  :root {
+    --bg: #0b0d12; --card: #151923; --card2: #1d2332;
+    --accent: #3b82f6; --accent2: #2563eb;
+    --green: #10b981; --yellow: #f59e0b; --red: #ef4444;
+    --text: #f3f4f6; --muted: #9ca3af; --border: #262e40;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 13, 18, 0.95); backdrop-filter: blur(12px);
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 800; }
+  header span { font-size: 12px; background: var(--card2); padding: 4px 10px; border-radius: 99px; color: var(--accent); font-weight: 700; }
+  .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 10px 0; font-size: 15px; font-weight: 700; color: #fff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box { background: var(--card2); padding: 12px; border-radius: 12px; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+  .progress-wrap { margin-top: 10px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--muted); }
+  .bar { height: 8px; background: #090b10; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s; }
+  .bar-fill.warn { background: var(--yellow); }
+  .bar-fill.danger { background: var(--red); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+  input, select {
+    width: 100%; background: var(--card2); border: 1px solid var(--border);
+    color: var(--text); padding: 11px 12px; border-radius: 11px; font-size: 14px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  .btn {
+    width: 100%; background: var(--accent); color: #fff; border: none;
+    padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    margin-top: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.98); background: var(--accent2); }
+  .btn-green { background: var(--green); color: #052e16; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 7px 11px; font-size: 12px; margin-top: 0; width: auto; }
+  .item-row {
+    background: var(--card2); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .item-title { font-weight: 700; font-size: 14px; }
+  .item-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badge { font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
+  .b-good { background: rgba(16,185,129,0.16); color: var(--green); }
+  .b-mid { background: rgba(245,158,11,0.16); color: var(--yellow); }
+  .b-bad { background: rgba(239,68,68,0.16); color: var(--red); }
+  .copy-box {
+    background: #090b10; border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px; font-size: 13px; line-height: 1.45; white-space: pre-wrap; margin-top: 6px;
+  }
+  .char-count { font-size: 11px; float: right; color: var(--green); font-weight: 700; }
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(21, 25, 35, 0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+    padding: 8px 0 22px;
+  }
+  nav button {
+    background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+  }
+  nav button.active { color: var(--accent); }
+  nav button span.ico { font-size: 20px; }
+  .toast {
+    position: fixed; top: 65px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: #052e16; font-weight: 800; font-size: 13px;
+    padding: 8px 16px; border-radius: 99px; z-index: 50; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ SnipePro Reselling</h1>
+  <span>2026</span>
+</header>
+
+<div id="toast" class="toast">Kopiert!</div>
+
+<div class="container">
+
+  <div id="tab-book" class="section active">
+    <div class="card">
+      <h2>📊 Gesamt-Performance</h2>
+      <div class="grid2">
+        <div class="stat-box">
+          <div class="stat-label">Reingewinn</div>
+          <div class="stat-val" id="totProfit" style="color:var(--green)">0,00 €</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Ø Gewinn / Teil</div>
+          <div class="stat-val" id="avgProfit">0,00 €</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-head"><span>Vinted DAC7 Verkäufe</span><span id="vintedSalesTxt">0 / 30</span></div>
+        <div class="bar"><div id="vintedSalesBar" class="bar-fill" style="width:0%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span>Vinted DAC7 Umsatz</span><span id="vintedRevTxt">0 € / 2.000 €</span></div>
+        <div class="bar"><div id="vintedRevBar" class="bar-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="progress-wrap" style="margin-top:14px;">
+        <div class="progress-head"><span>eBay DAC7 Verkäufe</span><span id="ebaySalesTxt">0 / 30</span></div>
+        <div class="bar"><div id="ebaySalesBar" class="bar-fill" style="width:0%"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span>eBay DAC7 Umsatz</span><span id="ebayRevTxt">0 € / 2.000 €</span></div>
+        <div class="bar"><div id="ebayRevBar" class="bar-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>➕ Teil eintragen / Verkaufen</h2>
+      <label>Artikelname (z. B. Paul & Shark Strickpullover XL)</label>
+      <input id="bName" placeholder="Marke + Modell + Größe">
+
+      <div class="grid2">
+        <div>
+          <label>Plattform</label>
+          <select id="bPlat">
+            <option value="ebay">eBay (0 € Gebühr)</option>
+            <option value="vinted">Vinted</option>
+            <option value="bestand">Noch im Bestand</option>
+          </select>
+        </div>
+        <div>
+          <label>Gesamt-EK (€ inkl. Versand)</label>
+          <input id="bEk" type="number" step="0.01" placeholder="12.50">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Verkaufspreis (€ Artikel)</label>
+          <input id="bVk" type="number" step="0.01" placeholder="50.00">
+        </div>
+        <div>
+          <label>Käufer-Versand (€)</label>
+          <input id="bShipIn" type="number" step="0.01" value="5.49">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Dein Versandetikett (€)</label>
+          <input id="bShipOut" type="number" step="0.01" value="5.49">
+        </div>
+        <div>
+          <label>Gebühren (€)</label>
+          <input id="bFee" type="number" step="0.01" value="0">
+        </div>
+      </div>
+
+      <button class="btn" onclick="addItem()">Speichern & Gewinn berechnen</button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">📦 Deine Artikel & Verkäufe</h2>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">CSV Export</button>
+      </div>
+      <div id="itemList"></div>
+    </div>
+  </div>
+
+  <div id="tab-gen" class="section">
+    <div class="card">
+      <h2>✍️ eBay & Vinted Generator</h2>
+      <div class="grid2">
+        <div>
+          <label>Marke</label>
+          <input id="gBrand" placeholder="z. B. Polo Ralph Lauren" oninput="buildListing()">
+        </div>
+        <div>
+          <label>Artikelart / Modell</label>
+          <input id="gModel" placeholder="z. B. Strickpullover Zipper" oninput="buildListing()">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Zielgruppe & Größe</label>
+          <input id="gSize" placeholder="z. B. Herren L" oninput="buildListing()">
+        </div>
+        <div>
+          <label>Farbe</label>
+          <input id="gColor" placeholder="z. B. Dunkelblau" oninput="buildListing()">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Material</label>
+          <input id="gMat" placeholder="z. B. Baumwolle" oninput="buildListing()">
+        </div>
+        <div>
+          <label>Style / Keywords</label>
+          <input id="gStyle" placeholder="z. B. Vintage Retro Y2K" oninput="buildListing()">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Brustweite (cm)</label>
+          <input id="gPit" type="number" placeholder="z. B. 58" oninput="buildListing()">
+        </div>
+        <div>
+          <label>Gesamtlänge (cm)</label>
+          <input id="gLen" type="number" placeholder="z. B. 70" oninput="buildListing()">
+        </div>
+      </div>
+
+      <label>Zustand & Mängel (ehrlich für Käuferschutz)</label>
