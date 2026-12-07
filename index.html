@@ -280,3 +280,35 @@ function buildListing() {
   var pit = document.getElementById('gPit').value.trim();
   var len = document.getElementById('gLen').value.trim();
   var cond = document.getElementById('gCond').value.trim();
+  var ti = (br + ' ' + mo + ' ' + sz + ' ' + co + ' ' + st).replace(/\s+/g, ' ').trim().slice(0, 80);
+  document.getElementById('outTitle').textContent = ti; document.getElementById('tLen').textContent = ti.length + ' / 80';
+  var ms = (pi && le) ? ' (Brustweite ca. ' + pi + ' cm, Länge ca. ' + le + ' cm)' : '';
+  var db = 'Originales ' + br + ' ' + mo + ' in ' + co + ', Größe ' + sz + ms + '. Hochwertiges ' + ma + '-Material im ' + st + '-Look. ' + cd;
+  document.getElementById('outEbayDesc').textContent = db + '\n\nSchneller, versicherter Versand. Privatverkauf ohne Gewährleistung und Rücknahme.';
+  var rawTags = document.getElementById('gTags').value.split(',');
+  var ex = new Array();
+  for (var i = 0; i < rawTags.length; i++) { var cl = rawTags.at(i).trim().replace(/^#/, '').toLowerCase(); if (cl) ex.push(cl); }
+  var pool = new Array(br,mo,co,sz,'vintage','retro','y2k','streetwear','sportswear','90s','00s','secondhand','vinted','vintedgermany','fashion','style','trend','menswear','womenswear','unisex','oberteil','kleiderschrank','musthave','rarität','sammlerstück','classic','casual','dailywear','outfit','archiv','gorpcore','blokecore','preppy','oldmoney','boxyfit','oversized','herrenmode','damenmode','markenmode','original','topzustand','schnellerversand','streetstyle','urban','look','design','quality','winter','herbst','frühling','sommer','basic','statement');
+  var u = new Array(); var all = ex.concat(pool);
+  for (var j = 0; j < all.length; j++) { var tg = String(all.at(j)).toLowerCase().replace(/\s+/g, ''); if (tg.length > 1 && u.indexOf(tg) === -1 && u.length < 50) u.push(tg); }
+  document.getElementById('outVintedDesc').textContent = db + '\n\nSchneller Versand!\n\n' + u.map(function(t) { return '#' + t; }).join(' ');
+}
+function copyEl(id) { navigator.clipboard.writeText(document.getElementById(id).textContent); showToast('Kopiert!'); }
+function openSearch(t) {
+  var q = encodeURIComponent(document.getElementById('pQuery').value.trim()); if (!q) { alert('Suchbegriff eingeben!'); return; }
+  var url = 'https://ebay.de' + q + '&LH_Sold=1&LH_Complete=1&_sop=13';
+  if (t === 'ebayActive') url = 'https://ebay.de' + q + '&_sop=15';
+  if (t === 'vinted') url = 'https://vinted.de' + q + '&order=newest_first';
+  if (t === 'ka') url = 'https://kleinanzeigen.de' + q + '/k0';
+  window.open(url, '_blank');
+}
+function calcQuick() {
+  var p = num('qPrice'), s = num('qSell'), ek = p + (p > 0 ? 0.7 + p * 0.05 + 4.5 : 0), pr = s - ek;
+  var r = document.getElementById('qR'), v = document.getElementById('qV');
+  r.textContent = fmt(pr); r.style.color = pr >= 30 ? 'var(--green)' : (pr > 0 ? 'var(--yellow)' : 'var(--red)');
+  v.textContent = pr >= 30 ? 'MITNEHMEN! Gesamt-EK ca. ' + fmt(ek) : 'LIEGEN LASSEN – Gesamt-EK ca. ' + fmt(ek);
+}
+persist(); renderBook(); buildListing();
+</script>
+</body>
+</html>
