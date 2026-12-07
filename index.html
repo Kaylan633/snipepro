@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SnipePro">
 <title>SnipePro – Reselling Suite</title>
 <style>
   :root {
     --bg: #0b0d12; --card: #151923; --card2: #1d2332;
-    --accent: #3b82f6; --accent2: #2563eb;
-    --green: #10b981; --yellow: #f59e0b; --red: #ef4444;
+    --accent: #3b82f6; --green: #10b981; --yellow: #f59e0b; --red: #ef4444;
     --text: #f3f4f6; --muted: #9ca3af; --border: #262e40;
   }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; }
   header {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(11, 13, 18, 0.95); backdrop-filter: blur(12px);
-    padding: 14px 16px; border-bottom: 1px solid var(--border);
+    background: rgba(11, 13, 18, 0.95); padding: 14px 16px; border-bottom: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center;
   }
   header h1 { margin: 0; font-size: 18px; font-weight: 800; }
@@ -33,7 +34,7 @@
   .progress-wrap { margin-top: 10px; }
   .progress-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--muted); }
   .bar { height: 8px; background: #090b10; border-radius: 99px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
   .bar-fill.warn { background: var(--yellow); }
   .bar-fill.danger { background: var(--red); }
   label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
@@ -41,16 +42,14 @@
     width: 100%; background: var(--card2); border: 1px solid var(--border);
     color: var(--text); padding: 11px 12px; border-radius: 11px; font-size: 14px; outline: none;
   }
-  input:focus, select:focus { border-color: var(--accent); }
   .btn {
     width: 100%; background: var(--accent); color: #fff; border: none;
     padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 700;
-    margin-top: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 12px; cursor: pointer;
   }
-  .btn:active { transform: scale(0.98); background: var(--accent2); }
   .btn-green { background: var(--green); color: #052e16; }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-  .btn-sm { padding: 7px 11px; font-size: 12px; margin-top: 0; width: auto; }
+  .btn-sm { padding: 8px 10px; font-size: 12px; margin-top: 0; }
   .item-row {
     background: var(--card2); border-radius: 12px; padding: 12px; margin-bottom: 8px;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -68,166 +67,216 @@
   .char-count { font-size: 11px; float: right; color: var(--green); font-weight: 700; }
   nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-    background: rgba(21, 25, 35, 0.96); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-    padding: 8px 0 22px;
+    background: rgba(21, 25, 35, 0.96); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; padding: 8px 0 22px;
   }
   nav button {
     background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
   }
   nav button.active { color: var(--accent); }
-  nav button span.ico { font-size: 20px; }
+  nav button span.ico { font-size: 18px; }
   .toast {
     position: fixed; top: 65px; left: 50%; transform: translateX(-50%);
     background: var(--green); color: #052e16; font-weight: 800; font-size: 13px;
-    padding: 8px 16px; border-radius: 99px; z-index: 50; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    padding: 8px 16px; border-radius: 99px; z-index: 50; display: none;
   }
 </style>
 </head>
 <body>
-
-<header>
-  <h1>⚡ SnipePro Reselling</h1>
-  <span>2026</span>
-</header>
-
-<div id="toast" class="toast">Kopiert!</div>
-
+<header><h1>SnipePro Reselling</h1><span>2026</span></header>
+<div id="toast" class="toast">Gespeichert!</div>
 <div class="container">
-
   <div id="tab-book" class="section active">
     <div class="card">
-      <h2>📊 Gesamt-Performance</h2>
+      <h2>Gesamt-Performance</h2>
       <div class="grid2">
-        <div class="stat-box">
-          <div class="stat-label">Reingewinn</div>
-          <div class="stat-val" id="totProfit" style="color:var(--green)">0,00 €</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Ø Gewinn / Teil</div>
-          <div class="stat-val" id="avgProfit">0,00 €</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">Reingewinn</div><div class="stat-val" id="totProfit" style="color:var(--green)">0,00 €</div></div>
+        <div class="stat-box"><div class="stat-label">Ø Gewinn / Teil</div><div class="stat-val" id="avgProfit">0,00 €</div></div>
       </div>
-
-      <div class="progress-wrap">
-        <div class="progress-head"><span>Vinted DAC7 Verkäufe</span><span id="vintedSalesTxt">0 / 30</span></div>
-        <div class="bar"><div id="vintedSalesBar" class="bar-fill" style="width:0%"></div></div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-head"><span>Vinted DAC7 Umsatz</span><span id="vintedRevTxt">0 € / 2.000 €</span></div>
-        <div class="bar"><div id="vintedRevBar" class="bar-fill" style="width:0%"></div></div>
-      </div>
-
-      <div class="progress-wrap" style="margin-top:14px;">
-        <div class="progress-head"><span>eBay DAC7 Verkäufe</span><span id="ebaySalesTxt">0 / 30</span></div>
-        <div class="bar"><div id="ebaySalesBar" class="bar-fill" style="width:0%"></div></div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-head"><span>eBay DAC7 Umsatz</span><span id="ebayRevTxt">0 € / 2.000 €</span></div>
-        <div class="bar"><div id="ebayRevBar" class="bar-fill" style="width:0%"></div></div>
-      </div>
+      <div class="progress-wrap"><div class="progress-head"><span>Vinted DAC7 Verkäufe</span><span id="vintedSalesTxt">0 / 30</span></div><div class="bar"><div id="vintedSalesBar" class="bar-fill" style="width:0%"></div></div></div>
+      <div class="progress-wrap"><div class="progress-head"><span>Vinted DAC7 Umsatz</span><span id="vintedRevTxt">0 / 2.000 €</span></div><div class="bar"><div id="vintedRevBar" class="bar-fill" style="width:0%"></div></div></div>
+      <div class="progress-wrap" style="margin-top:14px;"><div class="progress-head"><span>eBay DAC7 Verkäufe</span><span id="ebaySalesTxt">0 / 30</span></div><div class="bar"><div id="ebaySalesBar" class="bar-fill" style="width:0%"></div></div></div>
+      <div class="progress-wrap"><div class="progress-head"><span>eBay DAC7 Umsatz</span><span id="ebayRevTxt">0 / 2.000 €</span></div><div class="bar"><div id="ebayRevBar" class="bar-fill" style="width:0%"></div></div></div>
     </div>
-
     <div class="card">
-      <h2>➕ Teil eintragen / Verkaufen</h2>
-      <label>Artikelname (z. B. Paul & Shark Strickpullover XL)</label>
-      <input id="bName" placeholder="Marke + Modell + Größe">
-
+      <h2>Teil eintragen / Verkaufen</h2>
+      <label>Artikelname</label><input id="bName" placeholder="Marke + Modell + Größe">
       <div class="grid2">
-        <div>
-          <label>Plattform</label>
-          <select id="bPlat">
-            <option value="ebay">eBay (0 € Gebühr)</option>
-            <option value="vinted">Vinted</option>
-            <option value="bestand">Noch im Bestand</option>
-          </select>
-        </div>
-        <div>
-          <label>Gesamt-EK (€ inkl. Versand)</label>
-          <input id="bEk" type="number" step="0.01" placeholder="12.50">
-        </div>
+        <div><label>Plattform</label><select id="bPlat"><option value="ebay">eBay (0 € Gebühr)</option><option value="vinted">Vinted</option><option value="bestand">Bestand (unverkauft)</option></select></div>
+        <div><label>Gesamt-EK (€ inkl. Versand)</label><input id="bEk" type="text" inputmode="decimal" placeholder="12,50"></div>
       </div>
-
       <div class="grid2">
-        <div>
-          <label>Verkaufspreis (€ Artikel)</label>
-          <input id="bVk" type="number" step="0.01" placeholder="50.00">
-        </div>
-        <div>
-          <label>Käufer-Versand (€)</label>
-          <input id="bShipIn" type="number" step="0.01" value="5.49">
-        </div>
+        <div><label>Verkaufspreis (€ Artikel)</label><input id="bVk" type="text" inputmode="decimal" placeholder="50,00"></div>
+        <div><label>Käufer-Versand (€)</label><input id="bShipIn" type="text" inputmode="decimal" value="5,49"></div>
       </div>
-
       <div class="grid2">
-        <div>
-          <label>Dein Versandetikett (€)</label>
-          <input id="bShipOut" type="number" step="0.01" value="5.49">
-        </div>
-        <div>
-          <label>Gebühren (€)</label>
-          <input id="bFee" type="number" step="0.01" value="0">
-        </div>
+        <div><label>Dein Versandetikett (€)</label><input id="bShipOut" type="text" inputmode="decimal" value="5,49"></div>
+        <div><label>Gebühren (€)</label><input id="bFee" type="text" inputmode="decimal" value="0"></div>
       </div>
-
-      <button class="btn" onclick="addItem()">Speichern & Gewinn berechnen</button>
+      <button type="button" class="btn" onclick="addItem()">Speichern & Gewinn berechnen</button>
     </div>
-
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 style="margin:0;">📦 Deine Artikel & Verkäufe</h2>
-        <button class="btn btn-outline btn-sm" onclick="exportCSV()">CSV Export</button>
+      <h2>Deine Artikel & Verkäufe</h2>
+      <div class="grid2" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-green btn-sm" onclick="saveBackup()">Backup sichern</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('fileIn').click()">Backup laden</button>
       </div>
+      <input type="file" id="fileIn" accept=".json" style="display:none" onchange="loadBackup(event)">
       <div id="itemList"></div>
     </div>
   </div>
-
-  <div id="tab-gen" class="section">
+    <div id="tab-gen" class="section">
     <div class="card">
-      <h2>✍️ eBay & Vinted Generator</h2>
+      <h2>eBay & Vinted Generator</h2>
       <div class="grid2">
-        <div>
-          <label>Marke</label>
-          <input id="gBrand" placeholder="z. B. Polo Ralph Lauren" oninput="buildListing()">
-        </div>
-        <div>
-          <label>Artikelart / Modell</label>
-          <input id="gModel" placeholder="z. B. Strickpullover Zipper" oninput="buildListing()">
-        </div>
+        <div><label>Marke</label><input id="gBrand" placeholder="Polo Ralph Lauren" oninput="buildListing()"></div>
+        <div><label>Modell</label><input id="gModel" placeholder="Strickpullover" oninput="buildListing()"></div>
       </div>
-
       <div class="grid2">
-        <div>
-          <label>Zielgruppe & Größe</label>
-          <input id="gSize" placeholder="z. B. Herren L" oninput="buildListing()">
-        </div>
-        <div>
-          <label>Farbe</label>
-          <input id="gColor" placeholder="z. B. Dunkelblau" oninput="buildListing()">
-        </div>
+        <div><label>Größe</label><input id="gSize" placeholder="Herren L" oninput="buildListing()"></div>
+        <div><label>Farbe</label><input id="gColor" placeholder="Dunkelblau" oninput="buildListing()"></div>
       </div>
-
       <div class="grid2">
-        <div>
-          <label>Material</label>
-          <input id="gMat" placeholder="z. B. Baumwolle" oninput="buildListing()">
-        </div>
-        <div>
-          <label>Style / Keywords</label>
-          <input id="gStyle" placeholder="z. B. Vintage Retro Y2K" oninput="buildListing()">
-        </div>
+        <div><label>Material</label><input id="gMat" placeholder="Baumwolle" oninput="buildListing()"></div>
+        <div><label>Style</label><input id="gStyle" placeholder="Vintage Retro Y2K" oninput="buildListing()"></div>
       </div>
-
       <div class="grid2">
-        <div>
-          <label>Brustweite (cm)</label>
-          <input id="gPit" type="number" placeholder="z. B. 58" oninput="buildListing()">
-        </div>
-        <div>
-          <label>Gesamtlänge (cm)</label>
-          <input id="gLen" type="number" placeholder="z. B. 70" oninput="buildListing()">
-        </div>
+        <div><label>Brustweite cm</label><input id="gPit" type="text" inputmode="decimal" placeholder="58" oninput="buildListing()"></div>
+        <div><label>Länge cm</label><input id="gLen" type="text" inputmode="decimal" placeholder="70" oninput="buildListing()"></div>
       </div>
-
-      <label>Zustand & Mängel (ehrlich für Käuferschutz)</label>
+      <label>Zustand und Mängel</label>
+      <input id="gCond" value="Sehr guter gepflegter Zustand ohne Löcher oder Flecken." oninput="buildListing()">
+      <label>Extra Hashtags (ohne # mit Komma)</label>
+      <input id="gTags" placeholder="bigpony, preppy, oldmoney" oninput="buildListing()">
+    </div>
+    <div class="card">
+      <h2>1. eBay Titel <span class="char-count" id="titleLen">0 / 80</span></h2>
+      <div class="copy-box" id="outTitle"></div>
+      <button type="button" class="btn" onclick="copyEl('outTitle')">eBay Titel kopieren</button>
+      <h2 style="margin-top:16px;">2. eBay Beschreibung</h2>
+      <div class="copy-box" id="outEbayDesc"></div>
+      <button type="button" class="btn" onclick="copyEl('outEbayDesc')">eBay Text kopieren</button>
+      <h2 style="margin-top:16px;">3. Vinted Text + 50 Hashtags</h2>
+      <div class="copy-box" id="outVintedDesc"></div>
+      <button type="button" class="btn btn-green" onclick="copyEl('outVintedDesc')">Vinted Text kopieren</button>
+    </div>
+  </div>
+  <div id="tab-price" class="section">
+    <div class="card">
+      <h2>Marktpreis-Analyse</h2>
+      <label>Marke und Modell</label>
+      <input id="pQuery" placeholder="Polo Ralph Lauren Hoodie">
+      <button type="button" class="btn btn-green" onclick="openSearch('ebaySold')">eBay VERKAUFTE Artikel</button>
+      <button type="button" class="btn btn-outline" onclick="openSearch('ebayActive')">eBay Aktive Angebote</button>
+      <button type="button" class="btn btn-outline" onclick="openSearch('vinted')">Vinted Katalog</button>
+      <button type="button" class="btn btn-outline" onclick="openSearch('ka')">Kleinanzeigen</button>
+    </div>
+    <div class="card">
+      <h2>Snipe Gewinnrechner</h2>
+      <div class="grid2">
+        <div><label>Vinted Preis (€)</label><input id="qPrice" type="text" inputmode="decimal" placeholder="10,00" oninput="calcQuick()"></div>
+        <div><label>Erwarteter VK (€)</label><input id="qSell" type="text" inputmode="decimal" placeholder="55,00" oninput="calcQuick()"></div>
+      </div>
+      <div class="stat-box" style="margin-top:12px;">
+        <div class="stat-label">Geschätzter Reingewinn</div>
+        <div class="stat-val" id="qRes">0,00 €</div>
+        <div id="qVerdict" style="font-size:12px; margin-top:4px; color:var(--muted);">Preise eingeben.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav>
+  <button type="button" class="active" onclick="switchTab('book', this)"><span class="ico">📊</span>Buchhaltung</button>
+  <button type="button" onclick="switchTab('gen', this)"><span class="ico">✍️</span>Anzeigen</button>
+  <button type="button" onclick="switchTab('price', this)"><span class="ico">🔍</span>Marktpreis</button>
+</nav>
+<script>
+var defaultItems = [
+  { id: 4, date: '07.12.2026', name: 'Polo Ralph Lauren Pullover USA Flagge', plat: 'ebay', ek: 10.45, vk: 39.90, shipIn: 5.49, shipOut: 5.49, fee: 0, profit: 29.45, dac7Rev: 45.39 },
+  { id: 3, date: '05.12.2026', name: 'adidas Originals Jacke', plat: 'ebay', ek: 12.50, vk: 55.00, shipIn: 5.49, shipOut: 5.49, fee: 0, profit: 42.50, dac7Rev: 60.49 },
+  { id: 2, date: '03.12.2026', name: 'Gulf Racing Jacke', plat: 'ebay', ek: 14.10, vk: 65.00, shipIn: 5.49, shipOut: 5.49, fee: 0, profit: 50.90, dac7Rev: 70.49 },
+  { id: 1, date: '01.12.2026', name: 'Paul & Shark Strickpullover XL', plat: 'ebay', ek: 12.50, vk: 50.00, shipIn: 5.49, shipOut: 5.49, fee: 0, profit: 37.50, dac7Rev: 55.49 }
+];
+var items = [];
+try {
+  var saved = localStorage.getItem('snipepro_items_v2');
+  items = saved ? JSON.parse(saved) : defaultItems;
+} catch(e) { items = defaultItems; }
+function persist() { try { localStorage.setItem('snipepro_items_v2', JSON.stringify(items)); } catch(e) {} }
+function num(id) { return parseFloat(String(document.getElementById(id).value || '0').replace(',', '.')) || 0; }
+function showToast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(function() { t.style.display = 'none'; }, 1800); }
+function switchTab(name, btn) {
+  var secs = document.querySelectorAll('.section'); for (var i = 0; i < secs.length; i++) secs[i].classList.remove('active');
+  var btns = document.querySelectorAll('nav button'); for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+  document.getElementById('tab-' + name).classList.add('active'); btn.classList.add('active');
+}
+function fmt(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+function addItem() {
+  var name = document.getElementById('bName').value.trim();
+  var plat = document.getElementById('bPlat').value;
+  var ek = num('bEk'), vk = num('bVk'), shipIn = num('bShipIn'), shipOut = num('bShipOut'), fee = num('bFee');
+  if (!name) { alert('Bitte Artikelnamen eingeben!'); return; }
+  var profit = plat === 'bestand' ? 0 : (vk + shipIn - ek - shipOut - fee);
+  var dac7Rev = plat === 'bestand' ? 0 : (vk + shipIn - fee);
+  items.unshift({ id: Date.now(), date: new Date().toLocaleDateString('de-DE'), name: name, plat: plat, ek: ek, vk: vk, shipIn: shipIn, shipOut: shipOut, fee: fee, profit: profit, dac7Rev: dac7Rev });
+  persist();
+  document.getElementById('bName').value = ''; document.getElementById('bEk').value = ''; document.getElementById('bVk').value = '';
+  renderBook(); showToast('Gespeichert!');
+}
+function delItem(id) {
+  if (!confirm('Eintrag löschen?')) return;
+  items = items.filter(function(i) { return i.id !== id; });
+  persist(); renderBook();
+}
+function renderBook() {
+  var totProfit = 0, soldCount = 0, vSales = 0, vRev = 0, eSales = 0, eRev = 0;
+  var list = document.getElementById('itemList'); list.innerHTML = '';
+  for (var k = 0; k < items.length; k++) {
+    var it = items[k];
+    if (it.plat !== 'bestand') {
+      totProfit += it.profit; soldCount++;
+      if (it.plat === 'vinted') { vSales++; vRev += it.dac7Rev; }
+      if (it.plat === 'ebay') { eSales++; eRev += it.dac7Rev; }
+    }
+    var badgeCls = 'b-mid', badgeTxt = 'Bestand (' + fmt(it.ek) + ')';
+    if (it.plat !== 'bestand') { badgeCls = it.profit >= 30 ? 'b-good' : (it.profit >= 15 ? 'b-mid' : 'b-bad'); badgeTxt = (it.profit >= 0 ? '+' : '') + fmt(it.profit); }
+    var div = document.createElement('div'); div.className = 'item-row';
+    div.innerHTML = '<div><div class="item-title">' + it.name + '</div><div class="item-sub">' + it.date + ' · ' + it.plat.toUpperCase() + ' · EK ' + fmt(it.ek) + ' → VK ' + fmt(it.vk) + '</div></div><div style="display:flex;align-items:center;gap:6px;"><span class="badge ' + badgeCls + '">' + badgeTxt + '</span><button type="button" onclick="delItem(' + it.id + ')" style="background:none;border:none;color:var(--muted);font-size:16px;">✕</button></div>';
+    list.appendChild(div);
+  }
+  document.getElementById('totProfit').textContent = fmt(totProfit);
+  document.getElementById('avgProfit').textContent = soldCount ? fmt(totProfit / soldCount) : '0,00 €';
+  updateBar('vintedSales', vSales, 30, vSales + ' / 30');
+  updateBar('vintedRev', vRev, 2000, Math.round(vRev) + ' / 2.000 €');
+  updateBar('ebaySales', eSales, 30, eSales + ' / 30');
+  updateBar('ebayRev', eRev, 2000, Math.round(eRev) + ' / 2.000 €');
+}
+function updateBar(prefix, val, max, txt) {
+  var pct = Math.min(100, (val / max) * 100);
+  var bar = document.getElementById(prefix + 'Bar');
+  bar.style.width = pct + '%';
+  bar.className = 'bar-fill' + (pct >= 85 ? ' danger' : (pct >= 65 ? ' warn' : ''));
+  document.getElementById(prefix + 'Txt').textContent = txt;
+}
+function saveBackup() {
+  var blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SnipePro_Backup.json'; a.click();
+  showToast('Backup gespeichert!');
+}
+function loadBackup(ev) {
+  var file = ev.target.files[0]; if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) { try { items = JSON.parse(e.target.result); persist(); renderBook(); showToast('Backup geladen!'); } catch(err) { alert('Ungültige Datei!'); } };
+  reader.readAsText(file);
+}
+function buildListing() {
+  var brand = document.getElementById('gBrand').value.trim() || 'Marke';
+  var model = document.getElementById('gModel').value.trim() || 'Pullover';
+  var size = document.getElementById('gSize').value.trim() || 'Herren L';
+  var color = document.getElementById('gColor').value.trim() || 'Schwarz';
+  var mat = document.getElementById('gMat').value.trim() || 'Baumwolle';
+  var style = document.getElementById('gStyle').value.trim() || 'Vintage Retro';
+  var pit = document.getElementById('gPit').value.trim();
+  var len = document.getElementById('gLen').value.trim();
+  var cond = document.getElementById('gCond').value.trim();
